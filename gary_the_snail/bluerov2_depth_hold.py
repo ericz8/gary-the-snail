@@ -60,7 +60,8 @@ class DepthHold(Node):
         self.get_logger().info("depth: " + str(self.depth))
         
         dt = time() - self.last_time
-        self.integral += max(-20.0, min(20.0, dt*error))
+        self.integral += dt*error
+        self.integral = max(-12.5, min(12.5, self.integral)) # 100 (max) / 8 (Ki)
         
         if self.first_run:
             derivative = 0.0

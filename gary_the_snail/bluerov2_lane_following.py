@@ -44,7 +44,7 @@ class LaneFollow(Node):
 
         self.bridge = CvBridge()
         
-        self.last_time = 0
+        self.last_time = time()
         self.first_run = True
         
     def camera_callback(self, msg):
@@ -96,7 +96,8 @@ class LaneFollow(Node):
             
             dt = time() - self.last_time
             
-            self.integral += max(-20.0, min(20.0, dt*error))
+            self.integral += dt*error
+            self.integral = max(-20.0, min(20.0, self.integral))
             
             if self.first_run:
                 derivative = 0.0
